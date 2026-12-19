@@ -153,15 +153,23 @@ function BeklemeEkrani({ odaAdi, odaBilgisi, isim }) {
         )}
 
         <div style={{ marginTop: 32, display: 'flex', gap: 8, justifyContent: 'center' }}>
-          {[0, 150, 300].map(delay => (
-            <motion.div
-              key={delay}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, delay: delay / 1000 }}
-              style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }}
+          {[0, 1, 2].map(i => (
+            <div
+              key={i}
+              style={{
+                width: 8, height: 8, borderRadius: '50%', background: '#f59e0b',
+                animation: `bounce 0.8s infinite`,
+                animationDelay: `${i * 150}ms`,
+              }}
             />
           ))}
         </div>
+        <style>{`
+          @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+          }
+        `}</style>
       </div>
     </div>
   );
