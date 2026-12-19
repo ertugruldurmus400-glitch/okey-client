@@ -112,39 +112,54 @@ export default function App() {
 
 function BeklemeEkrani({ odaAdi, odaBilgisi, isim }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="text-center">
-        <div className="mb-8">
-          <div className="text-6xl mb-4">🀱</div>
-          <h1 className="text-3xl font-bold text-white mb-2">Oyuncular Bekleniyor</h1>
-          <p className="text-slate-400">Arkadaşlarınla bu kodu paylaş:</p>
+    <div style={{
+      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'linear-gradient(135deg, #0a0a1a 0%, #0d1b2a 50%, #0a1628 100%)',
+    }}>
+      <div style={{ textAlign: 'center', padding: 24 }}>
+        <div style={{ marginBottom: 32 }}>
+          <div style={{ fontSize: 64, marginBottom: 12 }}>🀱</div>
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: '#fff', margin: '0 0 8px 0' }}>Oyuncular Bekleniyor</h1>
+          <p style={{ color: '#64748b', fontSize: 15 }}>Arkadaşlarınla bu kodu paylaş</p>
         </div>
 
-        <div className="bg-slate-800 border-2 border-amber-500 rounded-2xl px-12 py-6 mb-8 inline-block">
-          <p className="text-sm text-slate-400 mb-1">Oda Kodu</p>
-          <p className="text-5xl font-black text-amber-400 tracking-widest">{odaAdi}</p>
+        <div style={{
+          background: 'rgba(245,158,11,0.1)',
+          border: '2px solid rgba(245,158,11,0.5)',
+          borderRadius: 20, padding: '16px 48px', marginBottom: 32, display: 'inline-block',
+        }}>
+          <p style={{ color: '#94a3b8', fontSize: 12, marginBottom: 4, letterSpacing: 2 }}>ODA KODU</p>
+          <p style={{ fontSize: 48, fontWeight: 900, color: '#fbbf24', letterSpacing: 10, fontFamily: 'monospace' }}>{odaAdi}</p>
         </div>
 
         {odaBilgisi && (
-          <div className="space-y-3">
-            <p className="text-slate-400 text-sm">
-              {odaBilgisi.oyuncular.length} / {odaBilgisi.maxOyuncu} oyuncu
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
+            <p style={{ color: '#64748b', fontSize: 14 }}>
+              {odaBilgisi.oyuncular.length} / {odaBilgisi.maxOyuncu} oyuncu bağlandı
             </p>
-            <div className="flex gap-3 justify-center flex-wrap">
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
               {odaBilgisi.oyuncular.map((o) => (
-                <div key={o.id} className="bg-slate-700 rounded-xl px-4 py-2 flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-400"></div>
-                  <span className="text-white font-medium">{o.isim}</span>
+                <div key={o.id} style={{
+                  background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)',
+                  borderRadius: 12, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 8,
+                }}>
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 8px #22c55e' }} />
+                  <span style={{ color: '#86efac', fontWeight: 600 }}>{o.isim}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <div className="mt-8 flex gap-2 justify-center">
-          <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-          <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-          <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+        <div style={{ marginTop: 32, display: 'flex', gap: 8, justifyContent: 'center' }}>
+          {[0, 150, 300].map(delay => (
+            <motion.div
+              key={delay}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 0.8, repeat: Infinity, delay: delay / 1000 }}
+              style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }}
+            />
+          ))}
         </div>
       </div>
     </div>
