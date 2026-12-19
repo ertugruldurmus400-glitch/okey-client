@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import socket from './socket';
 import Lobi from './components/Lobi';
 import OyunEkrani from './components/OyunEkrani';
