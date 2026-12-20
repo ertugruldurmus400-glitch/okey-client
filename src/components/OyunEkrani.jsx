@@ -2,37 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import socket from '../socket';
 import Tas from './Tas';
+import Istaka from './Istaka';
 
 const SURE = 60;
-
-// Otomatik seri dizme: renk bazlı sırala
-function seriDiz(el) {
-  return [...el].sort((a, b) => {
-    const renkSira = { kirmizi: 0, mavi: 1, sari: 2, siyah: 3, joker: 4 };
-    if (a.renk !== b.renk) return renkSira[a.renk] - renkSira[b.renk];
-    return a.sayi - b.sayi;
-  });
-}
-
-// Otomatik çift dizme: çiftleri yan yana getir
-function ciftDiz(el) {
-  const sayildi = {};
-  el.forEach(t => {
-    const key = `${t.renk}-${t.sayi}`;
-    if (!sayildi[key]) sayildi[key] = [];
-    sayildi[key].push(t);
-  });
-  const ciftler = [], tekler = [];
-  Object.values(sayildi).forEach(grup => {
-    if (grup.length >= 2) {
-      for (let i = 0; i < Math.floor(grup.length / 2); i++) ciftler.push(grup[i * 2], grup[i * 2 + 1]);
-      if (grup.length % 2 === 1) tekler.push(grup[grup.length - 1]);
-    } else {
-      tekler.push(...grup);
-    }
-  });
-  return [...ciftler, ...tekler];
-}
 
 function perKontrol(taslar, jokerSayi, jokerRenk) {
   if (taslar.length < 3) return false;
@@ -290,7 +262,7 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
           {/* Sol: ÇİFT DİZ */}
           <motion.button
             whileHover={{ scale:1.06 }} whileTap={{ scale:0.94 }}
-            onClick={() => setEl(ciftDiz(el))}
+            onClick={() => Istaka.ciftDiz && Istaka.ciftDiz()}
             style={{
               background:'linear-gradient(135deg,#2c3e50,#1a252f)',
               color:'#fff', border:'2px solid #566573',
@@ -339,7 +311,7 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
           {/* Sağ: SERİ DİZ */}
           <motion.button
             whileHover={{ scale:1.06 }} whileTap={{ scale:0.94 }}
-            onClick={() => setEl(seriDiz(el))}
+            onClick={() => Istaka.seriDiz && Istaka.seriDiz()}
             style={{
               background:'linear-gradient(135deg,#2c3e50,#1a252f)',
               color:'#fff', border:'2px solid #566573',
@@ -356,31 +328,14 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
         </div>
 
         {/* Istaka taşlar */}
-        <div style={{ background:'linear-gradient(180deg,#d4c4a0,#c8b080)', border:'2px solid #8b6914', borderRadius:10, margin:'0 8px 8px', padding:'8px 6px', display:'flex', flexDirection:'column', gap:5 }}>
-          {/* 1. sıra */}
-          <div style={{ display:'flex', gap:3, overflowX:'auto', paddingBottom:2, alignItems:'flex-end', minHeight:68 }}>
-            {ista1.map((tas, i) => (
-              <div key={tas.id} draggable onDragStart={() => onDragStart(i)} onDragEnter={() => onDragEnter(i)} onDragEnd={onDragEnd} onDragOver={e => e.preventDefault()}
-                style={{ cursor:'grab', opacity: dragIdx===i ? 0.5 : 1 }}>
-                <Tas tas={tas}
-                  onClick={() => benimSiram && tasCekildi && tasAt(tas.id)}
-                  jokerSayi={oyunData.jokerSayi} jokerRenk={oyunData.jokerRenk}
-                />
-              </div>
-            ))}
-          </div>
-          {/* 2. sıra */}
-          <div style={{ display:'flex', gap:3, overflowX:'auto', alignItems:'flex-end', minHeight:68 }}>
-            {ista2.map((tas, i) => (
-              <div key={tas.id} draggable onDragStart={() => onDragStart(ista1.length + i)} onDragEnter={() => onDragEnter(ista1.length + i)} onDragEnd={onDragEnd} onDragOver={e => e.preventDefault()}
-                style={{ cursor:'grab', opacity: dragIdx===(ista1.length+i) ? 0.5 : 1 }}>
-                <Tas tas={tas}
-                  onClick={() => benimSiram && tasCekildi && tasAt(tas.id)}
-                  jokerSayi={oyunData.jokerSayi} jokerRenk={oyunData.jokerRenk}
-                />
-              </div>
-            ))}
-          </div>
+        <div style={{ margin:'0 8px 8px', overflowX:'auto' }}>
+          <Istaka
+            el={el}
+            oyunData={oyunData}
+            benimSiram={benimSiram}
+            tasCekildi={tasCekildi}
+            onTasAt={tasAt}
+          />
         </div>
       </div>
     </div>
