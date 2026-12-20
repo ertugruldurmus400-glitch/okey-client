@@ -12,10 +12,10 @@ export default function Tas({ tas, secili, onClick, kucuk, jokerSayi, jokerRenk,
   const isJoker = tas.joker || (jokerSayi && jokerRenk && tas.sayi === jokerSayi && tas.renk === jokerRenk);
   const stil = isJoker ? RENK_STIL.joker : (RENK_STIL[tas.renk] || RENK_STIL.siyah);
 
-  const W = kucuk ? 34 : 46;
-  const H = kucuk ? 48 : 64;
-  const FS = kucuk ? 15 : 20;
-  const FS2 = kucuk ? 7 : 9;
+  const W = kucuk ? 36 : 54;
+  const H = kucuk ? 50 : 74;
+  const FS = kucuk ? 15 : 24;
+  const FS2 = kucuk ? 7 : 10;
 
   return (
     <motion.div

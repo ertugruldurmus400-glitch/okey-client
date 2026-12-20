@@ -2,8 +2,8 @@ import { useState, useRef } from 'react';
 import Tas from './Tas';
 
 const SATIR = 2;
-const SUTUN = 16;
-const TOPLAM = SATIR * SUTUN; // 32 hücre
+const SUTUN = 13;
+const TOPLAM = SATIR * SUTUN; // 26 hücre
 
 function bosGrid() {
   return Array(TOPLAM).fill(null);
@@ -110,14 +110,14 @@ export default function Istaka({ el, oyunData, benimSiram, tasCekildi, onTasAt }
   Istaka.seriDiz = seriDiz;
   Istaka.ciftDiz = ciftDiz;
 
-  const W = 46, H = 64, GAP = 3;
+  const W = 54, H = 74, GAP = 4;
 
   return (
     <div style={{
       background: 'linear-gradient(180deg,#d4c4a0,#c8b080)',
       border: '2px solid #8b6914',
       borderRadius: 10,
-      padding: '8px 6px',
+      padding: '8px 4px',
       overflowX: 'auto',
     }}>
       {[0, 1].map(satir => (

@@ -266,13 +266,14 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
             style={{
               background:'linear-gradient(135deg,#2c3e50,#1a252f)',
               color:'#fff', border:'2px solid #566573',
-              borderRadius:10, padding:'8px 0', width:70,
-              fontWeight:800, fontSize:11, cursor:'pointer',
+              borderRadius:10, padding:'6px 0', width:58,
+              fontWeight:800, fontSize:10, cursor:'pointer',
               boxShadow:'0 3px 10px rgba(0,0,0,0.4)',
-              display:'flex', flexDirection:'column', alignItems:'center', gap:2,
+              display:'flex', flexDirection:'column', alignItems:'center', gap:1,
+              flexShrink: 0,
             }}
           >
-            <span style={{ fontSize:16 }}>55</span>
+            <span style={{ fontSize:14 }}>55</span>
             <span>ÇİFT</span>
             <span>DİZ</span>
           </motion.button>
@@ -315,13 +316,14 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
             style={{
               background:'linear-gradient(135deg,#2c3e50,#1a252f)',
               color:'#fff', border:'2px solid #566573',
-              borderRadius:10, padding:'8px 0', width:70,
-              fontWeight:800, fontSize:11, cursor:'pointer',
+              borderRadius:10, padding:'6px 0', width:58,
+              fontWeight:800, fontSize:10, cursor:'pointer',
               boxShadow:'0 3px 10px rgba(0,0,0,0.4)',
-              display:'flex', flexDirection:'column', alignItems:'center', gap:2,
+              display:'flex', flexDirection:'column', alignItems:'center', gap:1,
+              flexShrink: 0,
             }}
           >
-            <span style={{ fontSize:16 }}>123</span>
+            <span style={{ fontSize:14 }}>123</span>
             <span>SERİ</span>
             <span>DİZ</span>
           </motion.button>
