@@ -330,7 +330,7 @@ export default function OyunEkrani({ oyunData, socketId, odaAdi }) {
         </div>
 
         {/* Istaka taşlar */}
-        <div style={{ margin:'0 8px 8px', overflowX:'auto' }}>
+        <div style={{ margin:'0 4px 8px' }}>
           <Istaka
             el={el}
             oyunData={oyunData}

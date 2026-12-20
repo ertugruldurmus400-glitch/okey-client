@@ -2,8 +2,8 @@ import { useState, useRef } from 'react';
 import Tas from './Tas';
 
 const SATIR = 2;
-const SUTUN = 13;
-const TOPLAM = SATIR * SUTUN; // 26 hücre
+const SUTUN = 16;
+const TOPLAM = SATIR * SUTUN; // 32 hücre
 
 function bosGrid() {
   return Array(TOPLAM).fill(null);
@@ -118,10 +118,16 @@ export default function Istaka({ el, oyunData, benimSiram, tasCekildi, onTasAt }
       border: '2px solid #8b6914',
       borderRadius: 10,
       padding: '8px 4px',
-      overflowX: 'auto',
+      width: '100%',
+      boxSizing: 'border-box',
     }}>
       {[0, 1].map(satir => (
-        <div key={satir} style={{ display: 'flex', gap: GAP, marginBottom: satir === 0 ? GAP : 0 }}>
+        <div key={satir} style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${SUTUN}, 1fr)`,
+          gap: GAP,
+          marginBottom: satir === 0 ? GAP : 0,
+        }}>
           {Array.from({ length: SUTUN }, (_, sutun) => {
             const idx = satir * SUTUN + sutun;
             const tas = grid[idx];
@@ -134,15 +140,17 @@ export default function Istaka({ el, oyunData, benimSiram, tasCekildi, onTasAt }
                 onDrop={e => onDrop(e, idx)}
                 onDragEnd={onDragEnd}
                 style={{
-                  width: W, height: H, flexShrink: 0,
+                  height: H,
                   borderRadius: 7,
-                  border: tas ? 'none' : '1.5px dashed rgba(0,0,0,0.15)',
-                  background: tas ? 'transparent' : 'rgba(0,0,0,0.06)',
-                  cursor: tas ? (benimSiram && tasCekildi ? 'pointer' : 'grab') : 'default',
+                  border: tas ? 'none' : '1.5px dashed rgba(0,0,0,0.18)',
+                  background: tas ? 'transparent' : 'rgba(0,0,0,0.07)',
+                  cursor: tas ? 'grab' : 'default',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'background 0.15s',
-                  position: 'relative',
+                  transition: 'background 0.15s, border-color 0.15s',
+                  minWidth: 0,
                 }}
+                onDragEnter={e => { e.currentTarget.style.background = 'rgba(245,158,11,0.2)'; e.currentTarget.style.borderColor = '#f59e0b'; }}
+                onDragLeave={e => { e.currentTarget.style.background = tas ? 'transparent' : 'rgba(0,0,0,0.07)'; e.currentTarget.style.borderColor = ''; }}
               >
                 {tas && (
                   <Tas
